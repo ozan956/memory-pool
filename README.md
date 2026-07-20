@@ -10,6 +10,20 @@ The pool divides caller-provided storage into power-of-two block classes from 4 
 make test
 ```
 
+## Benchmark
+
+```sh
+make bench
+```
+
+The benchmark compares this pool against the platform `malloc/free` with the same rotating live set and request-size pattern. Results are machine-dependent; use them to compare relative behavior on the target system, not as universal numbers.
+
+An optional TLSF comparison can be enabled without vendoring TLSF into this repo:
+
+```sh
+make bench TLSF_DIR=/path/to/tlsf
+```
+
 ## Example
 
 ```c

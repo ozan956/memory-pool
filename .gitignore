@@ -1,3 +1,4 @@
 tests/test_memory_pool
+bench/bench_memory_pool
 *.o
 *.a
