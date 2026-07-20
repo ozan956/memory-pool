@@ -1,4 +1,4 @@
-# Embedded Memory Pool
+# Memory Pool
 
 Standalone fixed-block memory pool for C projects that avoid dynamic allocation at runtime.
 
@@ -38,7 +38,7 @@ It also includes two local baselines:
 ## Example
 
 ```c
-uint8_t storage[32704];
+uint8_t storage[mpool_required_size()];
 mpool_t pool;
 
 mpool_init(&pool, storage, sizeof(storage));
