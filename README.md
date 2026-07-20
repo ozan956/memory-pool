@@ -24,6 +24,17 @@ An optional TLSF comparison can be enabled without vendoring TLSF into this repo
 make bench TLSF_DIR=/path/to/tlsf
 ```
 
+The benchmark suite includes three embedded-style workloads:
+
+- `churn`: mixed-size allocation/free with a small rotating live set.
+- `burst-reset`: many allocations followed by an arena-style reset.
+- `fragmentation`: mixed allocations, partial frees, and refill pressure.
+
+It also includes two local baselines:
+
+- `first-fit`: simple arena allocator with a linked free list.
+- `bump`: reset-only allocator that is extremely fast but cannot free individual blocks.
+
 ## Example
 
 ```c
